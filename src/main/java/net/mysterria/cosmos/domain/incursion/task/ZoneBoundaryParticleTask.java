@@ -82,6 +82,11 @@ public class ZoneBoundaryParticleTask extends BukkitRunnable {
             double x = center.getX() + radius * Math.cos(angle);
             double z = center.getZ() + radius * Math.sin(angle);
 
+            // Nobody sees a point in an unloaded chunk, and reading its height would load it on the main thread
+            if (!center.getWorld().isChunkLoaded((int) x >> 4, (int) z >> 4)) {
+                continue;
+            }
+
             // Get ground level at this position
             int groundY = center.getWorld().getHighestBlockYAt((int) x, (int) z);
 
